@@ -105,6 +105,45 @@ request JSON body
 	headers: {} // The original headers (or the headers returned by the last interceptor)
 	body: {} // The original API body (or the body returned by the last interceptor)
 }
+
+The underlying request data structure:
+
+//APIRequestData defines the properties of a API Request Body sent to a filter
+type APIRequestData struct {
+	Headers       map[string][]string    `json:"headers,omitempty"`
+	Body          map[string]interface{} `json:"body,omitempty"`
+	UUID          string                 `json:"UUID,omitempty"`
+	APIPath       string                 `json:"APIPath,omitempty"`
+	APIMethod     string                 `json:"APIMethod,omitempty"`
+	EnvID         string                 `json:"envID,omitempty"`
+}
+```
+
+### What is the response expected from an Interceptor?
+
+- An "http" Interceptor, should respond back in one of the following ways:
+  - HTTP Status 200 (Success) and no JSON response
+  - HTTP Status 200 (Success) but with JSON response having keys "headers" and/or "body"
+  - HTTP Status 4XX or 5XX for failure, JSON response can carry a custom error "message" that is presented to the user.
+
+- JSON response to be returned, is of content-type 'application/json':
+```
+HTTP <status code>
+response JSON body
+{
+	headers: {} // Any new headers 
+	body: {} // The modified API body if any
+        message: "" //Any custom status message to be returned for an error
+}
+
+The underlying response data structure:
+
+//APIResponseData defines the properties of a API Request Body sent to a filter
+type APIResponseData struct {
+	Headers    map[string][]string    `json:"headers,omitempty"`
+	Body       map[string]interface{} `json:"body,omitempty"`
+	Message    string                 `json:"message,omitempty"`
+}
 ```
 
 - To get the Rancher accountID if any is associated with the request, always specify the "authTokenValidator" Rancher's Interceptor as the first Interceptor in your config:
