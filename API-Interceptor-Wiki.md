@@ -101,7 +101,7 @@ request JSON body
 {
 	UUID: 
 	APIPath: "/v2-beta/projects/1a5/stack"
-        APIMethod: "POST"
+	APIMethod: "POST"
 	envID: "1a5"
 	headers: {} // The original headers (or the headers returned by the last interceptor)
 	body: {} // The original API body (or the body returned by the last interceptor)
