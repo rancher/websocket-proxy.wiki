@@ -101,6 +101,7 @@ request JSON body
 {
 	UUID: 
 	APIPath: "/v2-beta/projects/1a5/stack"
+        APIMethod: "POST"
 	envID: "1a5"
 	headers: {} // The original headers (or the headers returned by the last interceptor)
 	body: {} // The original API body (or the body returned by the last interceptor)
@@ -145,6 +146,8 @@ type APIResponseData struct {
 	Message    string                 `json:"message,omitempty"`
 }
 ```
+
+### Other notes
 
 - To get the Rancher accountID if any is associated with the request, always specify the "authTokenValidator" Rancher's Interceptor as the first Interceptor in your config:
 ```
